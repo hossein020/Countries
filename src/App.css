@@ -1,61 +1,132 @@
+/* App.css */
+* {
+  box-sizing: border-box;
+  font-family: "Vazirmatn", sans-serif;
+}
+
 body {
   margin: 0;
-  font-family: 'Tahoma', sans-serif;
-  background-color: #f0f2f5;
+  padding: 0;
+  background-color: #f5f5f5;
 }
 
 .app {
+  max-width: 600px;
+  margin: 50px auto;
+  background-color: #fff;
+  padding: 25px 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   text-align: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  transition: background-color 0.3s, color 0.3s;
 }
 
 h1 {
-  margin-bottom: 10px;
-  font-size: 36px;
-}
-
-h2 {
-  font-size: 48px;
   margin-bottom: 20px;
-  font-weight: bold;
+  color: #333;
 }
 
-button {
-  padding: 12px 25px;
-  font-size: 16px;
+input[type="text"] {
+  width: 100%;
+  padding: 12px 15px;
   border-radius: 8px;
-  border: none;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+.suggestions {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.suggestions li {
+  padding: 10px 15px;
   cursor: pointer;
-  transition: all 0.3s;
+  transition: all 0.2s;
 }
 
-button:hover {
-  transform: scale(1.05);
-}
-
-/* تم روشن */
-.light {
-  background-color: #fff;
-  color: #222;
-}
-
-.light button {
-  background-color: #222;
+.suggestions li:hover {
+  background-color: #007bff;
   color: #fff;
 }
 
-/* تم تاریک */
-.dark {
-  background-color: #222;
-  color: #fff;
+.country-info {
+  text-align: left;
+  background-color: #f0f8ff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  margin-top: 15px;
 }
 
-.dark button {
-  background-color: #fff;
-  color: #222;
+.country-info h2 {
+  margin-top: 0;
+  color: #007bff;
+}
+
+.country-info p {
+  margin: 5px 0;
+  line-height: 1.5;
+}
+
+.country-info {
+  background-color: #f0f8ff; /* رنگ پس‌زمینه روشن */
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  margin-bottom: 15px;
+  max-width: 500px;
+  width: 100%;
+  text-align: right;
+  transition: all 0.3s ease;
+}
+
+.country-info h2 {
+  margin-bottom: 12px;
+  font-size: 1.5rem;
+  color: #007bff;
+}
+
+.country-info p {
+  margin: 5px 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: #333;
+}
+
+/* حالت دارک */
+body.dark-theme .country-info {
+  background-color: #333;
+  color: #f8f8f8;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-theme .country-info h2 {
+  color: #1e90ff;
+}
+
+
+@media (max-width: 600px) {
+  .app {
+    margin: 20px;
+    padding: 20px 15px;
+  }
+
+  input[type="text"] {
+    font-size: 0.95rem;
+  }
 }

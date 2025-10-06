@@ -1,115 +1,78 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import Countries from "./Countries";
 import "./App.css";
 
 export default function App() {
-  const [dates, setDates] = useState(new Date());
-  const [isDark, setIsDark] = useState(false);
-  const [showColon, setShowColon] = useState(true);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCountry, setSelectedCountry] = useState(null);
 
-  // ⏰ بروزرسانی زمان هر ثانیه
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setDates(new Date());
-      setShowColon((prev) => !prev);
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
+  // کشورهایی که با جستجو مطابقت دارند
+  const filteredCountries = Countries.filter((c) =>
+    c.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
-  // 🕒 زمان
-  const hours = String(dates.getHours()).padStart(2, "0");
-  const minutes = String(dates.getMinutes()).padStart(2, "0");
-  const seconds = String(dates.getSeconds()).padStart(2, "0");
+  const handleChange = (e) => {
+    const value = e.target.value;
+    setSearchTerm(value);
 
-  // 📅 تاریخ شمسی
-  const persianDate = dates.toLocaleDateString("fa-IR", {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+    // اگر دقیقاً اسم کشور وارد شد، انتخاب می‌کنیم
+    const country = Countries.find(
+      (c) => c.name.toLowerCase() === value.toLowerCase()
+    );
+    setSelectedCountry(country || null);
+  };
 
-  // 🌍 تاریخ میلادی
-  const gregorianDate = dates.toLocaleDateString("en-US", {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-
-  // 🕋 تاریخ قمری (هجری قمری)
-  const hijriDate = dates.toLocaleDateString("ar-SA-u-ca-islamic", {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-
-  // 💬 پیام خوش‌آمد بر اساس ساعت
-  let greeting = "";
-  const hour = dates.getHours();
-  if (hour >= 5 && hour < 12) greeting = "☀️ صبح بخیر!";
-  else if (hour >= 12 && hour < 18) greeting = "🌤️ عصر بخیر!";
-  else if (hour >= 18 && hour < 22) greeting = "🌇 غروب بخیر!";
-  else greeting = "🌙 شب بخیر!";
+  const handleSelect = (name) => {
+    setSearchTerm(name);
+    const country = Countries.find(
+      (c) => c.name.toLowerCase() === name.toLowerCase()
+    );
+    setSelectedCountry(country);
+  };
 
   return (
-    <div
-      style={{
-        backgroundColor: isDark ? "#1a1a1a" : "#f8f8f8",
-        color: isDark ? "#fff" : "#000",
-        height: "100vh",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        flexDirection: "column",
-        transition: "all 0.5s ease",
-        fontFamily: "Vazirmatn, sans-serif",
-        textAlign: "center",
-      }}
-    >
-      {/* پیام خوش‌آمد */}
-      <h2>{greeting}</h2>
+    <div className="app">
+      <h1>جستجوی کشور</h1>
+      <input
+        type="text"
+        placeholder="اسم کشور را وارد کنید..."
+        value={searchTerm}
+        onChange={handleChange}
+      />
 
-      <h1>🕒 ساعت دیجیتال</h1>
+      {/* لیست پیشنهادی */}
+      {searchTerm && filteredCountries.length > 0 && (
+        <ul className="suggestions">
+          {filteredCountries.map((c) => (
+            <li key={c.name} onClick={() => handleSelect(c.name)}>
+              {c.flag} {c.name}
+            </li>
+          ))}
+        </ul>
+      )}
 
-      {/* تاریخ‌ها */}
-      <h2>🇮🇷 {persianDate}</h2>
-      <h3>🌍 {gregorianDate}</h3>
-      <h3>🕋 {hijriDate}</h3>
-
-      {/* ساعت با دو نقطه چشمک‌زن */}
-      <h2
-        style={{
-          fontSize: "3.5rem",
-          margin: "15px 0",
-          letterSpacing: "4px",
-        }}
-      >
-        {hours}
-        <span style={{ opacity: showColon ? 1 : 0 }}>:</span>
-        {minutes}
-        <span style={{ opacity: showColon ? 1 : 0 }}>:</span>
-        {seconds}
-      </h2>
-
-      {/* دکمه تغییر تم با آیکون */}
-      <button
-        onClick={() => setIsDark(!isDark)}
-        style={{
-          marginTop: "20px",
-          padding: "15px",
-          borderRadius: "50%",
-          border: "none",
-          cursor: "pointer",
-          backgroundColor: isDark ? "#fff" : "#333",
-          color: isDark ? "#333" : "#fff",
-          fontSize: "2rem",
-          transition: "all 0.3s ease",
-        }}
-        title="تغییر تم"
-      >
-        {isDark ? "☀️" : "🌙"}
-      </button>
+      {/* اطلاعات کشور */}
+      {selectedCountry && (
+        <div className="country-info">
+          <h2>
+            {selectedCountry.flag} {selectedCountry.name}
+          </h2>
+          <p>پایتخت: {selectedCountry.capital}</p>
+          <p>زبان: {selectedCountry.language}</p>
+          <p>واحد پول: {selectedCountry.currency}</p>
+          <p>جمعیت: {selectedCountry.population.toLocaleString()}</p>
+          <p>مساحت: {selectedCountry.area.toLocaleString()} km²</p>
+          <p>قاره: {selectedCountry.continent}</p>
+          <p>ماه‌ها: {selectedCountry.months.join(", ")}</p>
+          <p>روزهای هفته: {selectedCountry.weekdays.join(", ")}</p>
+          <p>تقویم: {selectedCountry.calendarType}</p>
+          <p>سال نو: {selectedCountry.newYear}</p>
+          <p>روز ملی: {selectedCountry.nationalDay}</p>
+          <p>دین غالب: {selectedCountry.mainReligion}</p>
+          <p>عادات فرهنگی: {selectedCountry.culturalNotes.join(", ")}</p>
+          <p>کد تلفن: {selectedCountry.countryCode}</p>
+        </div>
+      )}
     </div>
   );
 }
