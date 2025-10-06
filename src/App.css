@@ -1,0 +1,61 @@
+body {
+  margin: 0;
+  font-family: 'Tahoma', sans-serif;
+  background-color: #f0f2f5;
+}
+
+.app {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+h1 {
+  margin-bottom: 10px;
+  font-size: 36px;
+}
+
+h2 {
+  font-size: 48px;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* تم روشن */
+.light {
+  background-color: #fff;
+  color: #222;
+}
+
+.light button {
+  background-color: #222;
+  color: #fff;
+}
+
+/* تم تاریک */
+.dark {
+  background-color: #222;
+  color: #fff;
+}
+
+.dark button {
+  background-color: #fff;
+  color: #222;
+}
