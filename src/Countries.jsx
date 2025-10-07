@@ -1998,11 +1998,5 @@ const Countries = [
     countryCode: "+237"
   }
 ];
-console.log("تعداد کشورها:", Countries.length);
-console.log(Countries.map(c => c.name));
-const countries = [/* آرایه‌ی کشورها */];
 
-const counts = countries.reduce((acc, c) => (acc[c] = (acc[c] || 0) + 1, acc), {});
-console.log("تکراری‌ها:", Object.entries(counts).filter(([c,n]) => n>1));
-console.log("تعداد کل کشورها:", countries.length);
 export default Countries;
