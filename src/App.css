@@ -1,132 +1,209 @@
 /* App.css */
+
+/* پایه */
 * {
   box-sizing: border-box;
-  font-family: "Vazirmatn", sans-serif;
+  margin: 0;
+  padding: 0;
+  font-family: "Vazir", "Tahoma", sans-serif;
 }
 
 body {
-  margin: 0;
-  padding: 0;
-  background-color: #f5f5f5;
-}
-
-.app {
-  max-width: 600px;
-  margin: 50px auto;
-  background-color: #fff;
-  padding: 25px 20px;
-  border-radius: 12px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  text-align: center;
-}
-
-h1 {
-  margin-bottom: 20px;
+  background: linear-gradient(135deg, #a6c0fe, #f68084);
   color: #333;
+  direction: rtl; /* راست‌چین */
+  min-height: 100vh;
+  padding: 20px;
 }
 
+/* کانتینر اصلی */
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(5px);
+}
+
+/* عنوان */
+.app h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 36px;
+  color: #1a1a2e;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+/* اینپوت جستجو */
 input[type="text"] {
   width: 100%;
-  padding: 12px 15px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-  font-size: 1rem;
+  padding: 16px 22px;
+  font-size: 17px;
+  border-radius: 15px;
+  border: 2px solid #ccc;
   margin-bottom: 10px;
   transition: all 0.3s ease;
+  background-color: #f9f9f9;
 }
 
 input[type="text"]:focus {
   outline: none;
-  border-color: #007bff;
-  box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+  border-color: #ff6b6b;
+  box-shadow: 0 0 12px rgba(255, 107, 107, 0.4);
 }
 
+/* لیست پیشنهادی */
 .suggestions {
   list-style: none;
-  padding: 0;
-  margin: 0 0 20px 0;
-  max-height: 200px;
+  border-radius: 15px;
+  max-height: 250px;
   overflow-y: auto;
-  border: 1px solid #ddd;
-  border-radius: 8px;
   background-color: #fff;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  margin-top: -5px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  padding: 0;
+  transition: all 0.3s ease;
 }
 
 .suggestions li {
-  padding: 10px 15px;
+  padding: 14px 20px;
   cursor: pointer;
-  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #eee;
+}
+
+.suggestions li:last-child {
+  border-bottom: none;
 }
 
 .suggestions li:hover {
-  background-color: #007bff;
-  color: #fff;
+  background-color: #ffeded;
+  transform: translateX(-5px);
+  color: #ff4d6d;
 }
 
+/* اطلاعات کشور */
 .country-info {
-  text-align: left;
-  background-color: #f0f8ff;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-  margin-top: 15px;
-}
-
-.country-info h2 {
-  margin-top: 0;
-  color: #007bff;
-}
-
-.country-info p {
-  margin: 5px 0;
-  line-height: 1.5;
-}
-
-.country-info {
-  background-color: #f0f8ff; /* رنگ پس‌زمینه روشن */
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-  margin-bottom: 15px;
-  max-width: 500px;
-  width: 100%;
-  text-align: right;
+  margin-top: 25px;
+  padding: 30px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ffffff, #ffe6e6);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
   transition: all 0.3s ease;
 }
 
 .country-info h2 {
-  margin-bottom: 12px;
-  font-size: 1.5rem;
-  color: #007bff;
+  margin-bottom: 20px;
+  font-size: 28px;
+  color: #ff4d6d;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: popIn 0.5s ease forwards;
 }
 
 .country-info p {
-  margin: 5px 0;
-  font-size: 1rem;
-  line-height: 1.4;
-  color: #333;
+  margin-bottom: 12px;
+  line-height: 1.7;
+  font-size: 16px;
 }
 
-/* حالت دارک */
-body.dark-theme .country-info {
-  background-color: #333;
-  color: #f8f8f8;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+/* انیمیشن pop-in */
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
 }
 
-body.dark-theme .country-info h2 {
-  color: #1e90ff;
+/* پرچم کنار اسم کشور */
+.suggestions li::before {
+  content: "🏳"; /* اگر آیکون پرچم واقعی باشه بهتر */
+  margin-left: 10px;
+  font-size: 20px;
 }
 
+.country-info h2::before {
+  content: "🏳"; /* پرچم */
+}
 
+/* اسکرول زیبا */
+.suggestions::-webkit-scrollbar {
+  width: 8px;
+}
+
+.suggestions::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.suggestions::-webkit-scrollbar-thumb {
+  background: #ff6b6b;
+  border-radius: 10px;
+}
+
+.suggestions::-webkit-scrollbar-thumb:hover {
+  background: #ff4d6d;
+}
+
+/* استایل شیک برای تمام <p> داخل country-info */
+.country-info p {
+  background-color: #fff0f3; /* رنگ ملایم پس‌زمینه */
+  border-left: 5px solid #ff4d6d; /* خط رنگی کناری */
+  padding: 12px 18px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  font-size: 16px;
+  line-height: 1.7;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* اضافه کردن یک آیکون کوچک کنار متن */
+.country-info p::before {
+  content: "📌"; /* می‌توانی آیکون مناسب متن انتخاب کنی */
+  position: absolute;
+  left: 12px; /* راست‌چین هم می‌تونه سمت راست باشه */
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* تغییر رنگ و جلوه هنگام هاور */
+.country-info p:hover {
+  background-color: #ffe6ec;
+  box-shadow: 0 12px 25px rgba(255,77,109,0.25);
+  transform: translateY(-2px);
+}
+
+/* واکنش‌گرایی */
 @media (max-width: 600px) {
   .app {
-    margin: 20px;
-    padding: 20px 15px;
+    padding: 20px;
+  }
+
+  .app h1 {
+    font-size: 28px;
   }
 
   input[type="text"] {
-    font-size: 0.95rem;
+    padding: 14px;
+    font-size: 15px;
+  }
+
+  .suggestions li {
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+
+  .country-info h2 {
+    font-size: 22px;
+  }
+
+  .country-info p {
+    font-size: 14px;
   }
 }
