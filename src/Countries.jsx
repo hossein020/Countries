@@ -1314,24 +1314,6 @@ const Countries = [
     countryCode: "+63"
   },
   {
-    name: "فنلاند",
-    flag: "🇫🇮",
-    capital: "هلسینکی",
-    language: "فنلاندی، سوئدی",
-    currency: "یورو (EUR)",
-    population: 5600000,
-    area: 338424,
-    continent: "اروپا",
-    months: ["ژانویه","فوریه","مارس","آوریل","مه","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"],
-    weekdays: ["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"],
-    calendarType: "میلادی",
-    newYear: "۱ ژانویه",
-    nationalDay: "۶ دسامبر",
-    mainReligion: "مسیحیت (لوتران)",
-    culturalNotes: ["کشور سونا و طبیعت","آموزش رایگان","شادترین مردم جهان"],
-    countryCode: "+358"
-  },
-  {
     name: "پرتغال",
     flag: "🇵🇹",
     capital: "لیسبون",
@@ -1492,42 +1474,6 @@ const Countries = [
     mainReligion: "مسیحیت (ارتدوکس و کاتولیک)",
     culturalNotes: ["شراب مشهور","طبیعت سرسبز","فرهنگ موسیقی فولکلور"],
     countryCode: "+373"
-  },
-  {
-    name: "بلغارستان",
-    flag: "🇧🇬",
-    capital: "صوفیه",
-    language: "بلغاری",
-    currency: "لو بلغارستان (BGN)",
-    population: 7000000,
-    area: 110879,
-    continent: "اروپا",
-    months: ["ژانویه","فوریه","مارس","آوریل","مه","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"],
-    weekdays: ["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"],
-    calendarType: "میلادی",
-    newYear: "۱ ژانویه",
-    nationalDay: "۳ مارس",
-    mainReligion: "مسیحیت (ارتدوکس)",
-    culturalNotes: ["معماری کلیسایی","جشنواره‌های محلی","طبیعت کوهستانی"],
-    countryCode: "+359"
-  },
-  {
-    name: "آلبانی",
-    flag: "🇦🇱",
-    capital: "تیرا ن",
-    language: "آلبانیایی",
-    currency: "لک (ALL)",
-    population: 2900000,
-    area: 28748,
-    continent: "اروپا",
-    months: ["ژانویه","فوریه","مارس","آوریل","مه","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"],
-    weekdays: ["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"],
-    calendarType: "میلادی",
-    newYear: "۱ ژانویه",
-    nationalDay: "۲۸ نوامبر",
-    mainReligion: "اسلام و مسیحیت",
-    culturalNotes: ["سواحل آلبانی","تاریخ باستانی","غذاهای مدیترانه‌ای"],
-    countryCode: "+355"
   },
   {
     name: "بلاروس",
@@ -1996,7 +1942,44 @@ const Countries = [
     mainReligion: "مسیحیت و اسلام",
     culturalNotes: ["تنوع فرهنگی و قومی","موسیقی و ورزش محلی","جنگل‌ها و منابع طبیعی"],
     countryCode: "+237"
-  }
+  },
+  {
+    name: "هندوراس",
+    flag: "🇭🇳",
+    capital: "ته‌گو سیگالپا",
+    language: "اسپانیایی",
+    currency: "لِمپیرای هندوراس (HNL)",
+    population: 10000000, // حدودی
+    area: 112492,
+    continent: "آمریکای مرکزی",
+    months: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    weekdays: ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"],
+    calendarType: "میلادی",
+    newYear: "۱ ژانویه",
+    nationalDay: "۱۵ سپتامبر",
+    mainReligion: "کاتولیک",
+    culturalNotes: ["فستیوال‌های محلی", "رقص‌ها و موسیقی سنتی"],
+    countryCode: "+504",
+},
+{
+    name: "ارمنستان",
+    flag: "🇦🇲",
+    capital: "ایروان",
+    language: "ارمنی",
+    currency: "درام ارمنستان (AMD)",
+    population: 3000000, // حدودی
+    area: 29743,
+    continent: "آسیا/قفقاز",
+    months: ["հունվար", "փետրվար", "մարտ", "ապրիլ", "մայիս", "հունիս", "հուլիս", "օգոստոս", "սեպտեմբեր", "հոկտեմբեր", "նոյեմբեր", "դեկտեմբեր"],
+    weekdays: ["երկուշաբթի", "երեքշաբթի", "չորեքշաբթի", "հինգշաբթի", "ուրբաթ", "շաբաթ", "կիրակի"],
+    calendarType: "میلادی",
+    newYear: "۱ ژانویه",
+    nationalDay: "۲۱ سپتامبر",
+    mainReligion: "مسیحیت (ارمنی‌ها ارتدوکس)",
+    culturalNotes: ["موسیقی و رقص سنتی", "صنایع دستی"],
+    countryCode: "+374",
+}
 ];
+
 
 export default Countries;
