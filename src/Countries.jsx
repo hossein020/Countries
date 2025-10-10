@@ -3135,42 +3135,6 @@ const Countries = [
     culturalNotes: ["جزایر پولینزیایی","سواحل و فرهنگ سنتی"],
     countryCode: "+685"
   },
-  {
-  name: "سیشل",
-  flag: "SC",
-  capital: "ویکتوریا",
-  language: "انگلیسی/فرانسوی/کریول سیشلی",
-  currency: "روپیه سیشل",
-  population: 98347,
-  area: 455,
-  continent: "آفریقا",
-  months: ["ژانویه","فوریه","مارس","آوریل","می","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"],
-  weekdays: ["شنبه","یک‌شنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنج‌شنبه","جمعه"],
-  calendarType: "میلادی",
-  newYear: "۱ ژانویه",
-  nationalDay: "۱۸ ژوئن",
-  mainReligion: "مسیحیت",
-  culturalNotes: ["سواحل زیبا","غواصی","فرهنگ آفریقایی-کریول"],
-  countryCode: "+248"
-},
-{
-  name: "آنتیگوا و باربودا",
-  flag: "AG",
-  capital: "سنت جانز",
-  language: "انگلیسی",
-  currency: "دلار کارائیب شرقی",
-  population: 98000,
-  area: 442,
-  continent: "آمریکای شمالی",
-  months: ["ژانویه","فوریه","مارس","آوریل","می","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"],
-  weekdays: ["شنبه","یک‌شنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنج‌شنبه","جمعه"],
-  calendarType: "میلادی",
-  newYear: "۱ ژانویه",
-  nationalDay: "۱ نوامبر",
-  mainReligion: "مسیحیت",
-  culturalNotes: ["سواحل","فرهنگ کارائیبی"],
-  countryCode: "+1268"
-},
 {
   name: "میکرونزی",
   flag: "FM",
@@ -3334,24 +3298,6 @@ const Countries = [
   countryCode: "+378"
 },
 {
-  name: "موناکو",
-  flag: "MC",
-  capital: "موناکو",
-  language: "فرانسوی",
-  currency: "یورو",
-  population: 39000,
-  area: 2,
-  continent: "اروپا",
-  months: ["ژانویه","فوریه","مارس","آوریل","می","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"],
-  weekdays: ["شنبه","یک‌شنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنج‌شنبه","جمعه"],
-  calendarType: "میلادی",
-  newYear: "۱ ژانویه",
-  nationalDay: "۱۹ نوامبر",
-  mainReligion: "مسیحیت",
-  culturalNotes: ["کازینو","سواحل"],
-  countryCode: "+377"
-},
-{
   name: "لیختن اشتاین",
   flag: "LI",
   capital: "وادوز",
@@ -3369,60 +3315,6 @@ const Countries = [
   culturalNotes: ["کوهستان","معماری"],
   countryCode: "+423"
 },
-{
-  name: "سنت کیتس و نویس",
-  flag: "KN",
-  capital: "باستر",
-  language: "انگلیسی",
-  currency: "دلار کارائیب شرقی",
-  population: 53000,
-  area: 261,
-  continent: "آمریکای شمالی",
-  months: ["ژانویه","فوریه","مارس","آوریل","می","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"],
-  weekdays: ["شنبه","یک‌شنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنج‌شنبه","جمعه"],
-  calendarType: "میلادی",
-  newYear: "۱ ژانویه",
-  nationalDay: "۱۹ سپتامبر",
-  mainReligion: "مسیحیت",
-  culturalNotes: ["سواحل","جزایر کارائیبی"],
-  countryCode: "+1869"
-},
-{
-  name: "آندورا",
-  flag: "AD",
-  capital: "آندورا لا ولا",
-  language: "کاتالان",
-  currency: "یورو",
-  population: 78000,
-  area: 468,
-  continent: "اروپا",
-  months: ["ژانویه","فوریه","مارس","آوریل","می","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"],
-  weekdays: ["شنبه","یک‌شنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنج‌شنبه","جمعه"],
-  calendarType: "میلادی",
-  newYear: "۱ ژانویه",
-  nationalDay: "۸ سپتامبر",
-  mainReligion: "مسیحیت",
-  culturalNotes: ["کوهستان","اسکی","فرهنگ محلی"],
-  countryCode: "+376"
-},
-{
-  name: "تونگا",
-  flag: "TO",
-  capital: "نکوآ",
-  language: "تنگایی",
-  currency: "پاسا",
-  population: 105000,
-  area: 748,
-  continent: "اقیانوسیه",
-  months: ["ژانویه","فوریه","مارس","آوریل","می","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"],
-  weekdays: ["شنبه","یک‌شنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنج‌شنبه","جمعه"],
-  calendarType: "میلادی",
-  newYear: "۱ ژانویه",
-  nationalDay: "۴ نوامبر",
-  mainReligion: "مسیحیت",
-  culturalNotes: ["سواحل","فرهنگ تنگایی"],
-  countryCode: "+676"
-}
 ];
 
 const duplicates = Countries
@@ -3437,3 +3329,4 @@ console.log("تعداد کل کشورها:", totalCountries);
 const countryNames = Countries.map(c => c.name);
 console.log(countryNames);
 export default Countries;
+
